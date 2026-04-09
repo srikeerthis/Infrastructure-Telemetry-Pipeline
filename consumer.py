@@ -1,13 +1,9 @@
-import os
 import json
 from kafka import KafkaConsumer
-from dotenv import load_dotenv
-
-load_dotenv()
 
 consumer = KafkaConsumer(
     'server-metrics',
-    bootstrap_servers=[os.getenv("KAFKA_BROKER", "localhost:9092")],
+    bootstrap_servers=['localhost:9092'],
     # Consumer group name - Kafka tracks offsets per group
     group_id='metrics-processor',
     # Start from earliest message if this group has no saved offset
