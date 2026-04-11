@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-processor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-processor
+  template:
+    metadata:
+      labels:
+        app: spark-processor
+    spec:
+      containers:
+        - name: spark
+          image: telemetry-spark:v1
+          imagePullPolicy: IfNotPresent
+          resources:
+            limits:
+              memory: "1500Mi"
+              cpu: "1"
+          env:
+            - name: KAFKA_BROKER
+              value: "kafka:9092"
+            - name: POSTGRES_HOST
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "telemetry"
+            - name: POSTGRES_USER
+              value: "user"
+            - name: POSTGRES_PASSWORD
+              value: "password"
+            - name: POSTGRES_PORT
+              value: "5432"
+          
