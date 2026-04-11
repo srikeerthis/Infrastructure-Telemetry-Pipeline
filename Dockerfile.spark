@@ -1,0 +1,8 @@
+FROM apache/spark:3.5.0
+USER root
+COPY requirements-spark.txt .
+RUN pip install --no-cache-dir -r requirements-spark.txt
+ADD https://jdbc.postgresql.org/download/postgresql-42.7.2.jar /opt/spark/jars/
+WORKDIR /app
+COPY spark_processor.py .
+CMD ["spark-submit", "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0", "spark_processor.py"]
