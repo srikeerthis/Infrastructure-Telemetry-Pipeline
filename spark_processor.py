@@ -17,13 +17,13 @@ schema = StructType([
 
 spark = SparkSession.builder \
     .appName("TelemetryAggregator") \
-    .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1,org.postgresql:postgresql:42.7.2") \
+    .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.0,org.postgresql:postgresql:42.7.2") \
     .getOrCreate()
 
 # 1. Stream from Kafka
 raw_df = spark.readStream \
     .format("kafka") \
-    .option("kafka.bootstrap.servers", os.getenv("KAFKA_BROKER", "localhost:9092")) \
+    .option("kafka.bootstrap.servers", os.getenv("KAFKA_BROKER", "kafka:9092")) \
     .option("subscribe", "server-metrics") \
     .load()
 
@@ -55,7 +55,7 @@ def write_to_postgres(batch_df, batch_id):
     def upsert_partition(partition):
         try:
             conn = psycopg2.connect(
-                host=os.getenv("POSTGRES_HOST", "localhost"),
+                host=os.getenv("POSTGRES_HOST", "postgres"),
                 port=os.getenv("POSTGRES_PORT", "5432"),
                 database=os.getenv("POSTGRES_DB", "telemetry"),
                 user=os.getenv("POSTGRES_USER", "user"),

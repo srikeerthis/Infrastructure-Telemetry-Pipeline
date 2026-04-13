@@ -10,7 +10,7 @@ load_dotenv()
 
 # Create producer - connects to our local Kafka broker
 producer = KafkaProducer(
-    bootstrap_servers=[os.getenv("KAFKA_BROKER", "localhost:9092")],
+    bootstrap_servers=[os.getenv("KAFKA_BROKER", "kafka:9092")],
     # Serialize our Python dict → JSON bytes before sending
     value_serializer=lambda v: json.dumps(v).encode('utf-8'),
     # Use server_id as the key so all metrics from the same server
