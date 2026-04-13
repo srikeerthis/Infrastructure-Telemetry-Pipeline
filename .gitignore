@@ -1,3 +1,5 @@
 .env
 __pycache__/
 venv/
+kubectl
+minikube-linux-amd64
